@@ -121,3 +121,14 @@ function toBase64(bytes: Uint8Array): string {
   }
   return out;
 }
+
+import { createTinyAsr, type StartParams, type TinyAsr } from '@mosinbalsing/tinyasr-core';
+
+/** A new independent instance of the simple API (start, restart, stop, watch) for React Native. */
+export function create(defaults: StartParams = {}): TinyAsr {
+  return createTinyAsr(createRecognizer, defaults);
+}
+
+/** The ready-made instance: tinyasr.watch(fn), tinyasr.start(), tinyasr.restart(), tinyasr.stop(). */
+export const tinyasr: TinyAsr = create();
+export default tinyasr;

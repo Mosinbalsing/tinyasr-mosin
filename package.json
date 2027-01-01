@@ -11,7 +11,7 @@
   "scripts": {
     "build": "pnpm --filter \"./packages/**\" -r run build",
     "dev": "pnpm --filter web-react dev",
-    "test": "node test/node-transcribe.mjs && node test/worker-protocol.mjs",
+    "test": "node test/simple-api.mjs && node test/node-transcribe.mjs && node test/worker-protocol.mjs",
     "build:wasm": "bash scripts/build-wasm.sh",
     "test:models": "bash scripts/download-models.sh test/fixtures/models"
   },

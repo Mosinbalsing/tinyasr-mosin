@@ -184,3 +184,21 @@ export async function createRecognizer(options: WebRecognizerOptions = {}): Prom
   };
   return recognizer;
 }
+
+import { createTinyAsr, type StartParams, type TinyAsr } from '@mosinbalsing/tinyasr-core';
+
+/** A new independent instance of the simple API (start, restart, stop, watch) for the browser. */
+export function create(defaults: StartParams = {}): TinyAsr {
+  return createTinyAsr(createRecognizer, defaults);
+}
+
+/**
+ * The ready-made instance:
+ *
+ *     import tinyasr from '@mosinbalsing/tinyasr';
+ *     tinyasr.watch((text) => console.log(text));
+ *     await tinyasr.start({ language: 'en' });
+ *     await tinyasr.stop();
+ */
+export const tinyasr: TinyAsr = create();
+export default tinyasr;

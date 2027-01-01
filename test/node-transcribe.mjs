@@ -13,7 +13,7 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 const wavPath = process.argv[2] ?? path.join(here, 'fixtures/hello-en.wav');
 const language = process.argv[3] ?? 'en';
 const modelDir = process.env.TINYASR_MODELS ?? path.join(here, 'fixtures/models');
-const expect = process.env.EXPECT; // optional words that must appear, comma separated
+const expect = process.env.EXPECT ?? (process.argv[2] ? undefined : 'hello,world,offline,speech'); // words that must appear
 
 async function model(file) {
   const b = await readFile(path.join(modelDir, file));

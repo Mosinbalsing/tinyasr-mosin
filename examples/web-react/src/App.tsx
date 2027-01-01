@@ -26,6 +26,9 @@ function Recorder({ language }: { language: string }) {
         <button className={stt.recording ? 'rec on' : 'rec'} onClick={stt.recording ? stt.stop : stt.start} disabled={stt.status === 'loading' || stt.status === 'transcribing'}>
           {stt.recording ? '■ Stop' : '● Record'}
         </button>
+        <button onClick={stt.restart} disabled={!stt.recording}>
+          ↺ Restart
+        </button>
         <label className="file">
           Transcribe a file
           <input type="file" accept="audio/*,video/*" onChange={(e) => { const f = e.target.files?.[0]; if (f) void stt.transcribeFile(f); e.target.value = ''; }} />
