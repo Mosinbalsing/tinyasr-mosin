@@ -1,18 +1,16 @@
 {
   "name": "@mosinbalsing/tinyasr",
   "version": "0.1.0",
-  "description": "Offline speech-to-text for web and React Native with one import (unofficial, built on Telegram's TinyASR).",
+  "description": "Offline speech-to-text for web apps with one import (unofficial, built on Telegram's TinyASR).",
   "license": "Apache-2.0",
   "publishConfig": { "access": "public" },
   "type": "module",
   "main": "./web.js",
   "types": "./web.d.ts",
-  "react-native": "./native.js",
   "browser": "./web.js",
   "exports": {
     ".": {
       "types": "./web.d.ts",
-      "react-native": "./native.js",
       "browser": "./web.js",
       "default": "./web.js"
     },
@@ -30,15 +28,12 @@
     "asr",
     "offline",
     "react",
-    "react-native",
-    "expo",
     "webassembly",
     "tinyasr"
   ],
   "dependencies": {
     "@mosinbalsing/tinyasr-core": "workspace:*",
     "@mosinbalsing/tinyasr-web": "workspace:*",
-    "@mosinbalsing/tinyasr-react": "workspace:*",
-    "@mosinbalsing/tinyasr-react-native": "workspace:*"
+    "@mosinbalsing/tinyasr-react": "workspace:*"
   }
 }

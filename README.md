@@ -1,6 +1,6 @@
 # tinyasr-mosin
 
-Offline speech-to-text for web apps and React Native apps, with four simple functions: `start`, `restart`, `stop` and `watch`.
+Offline speech-to-text for web apps, with four simple functions: `start`, `restart`, `stop` and `watch`. React Native support is coming later.
 
 ```ts
 import tinyasr from '@mosinbalsing/tinyasr';
@@ -12,7 +12,7 @@ const { text } = await tinyasr.stop();        // the finished transcript
 
 It runs on the user's device: no server, no API key, no cost per minute, and after the first model download it works without internet. It is built on [TinyASR](https://github.com/dkaraush/tinyasr), Telegram's open-source speech recognizer (Apache 2.0, 75 languages, about 30 to 38 MiB per language model).
 
-**This is an unofficial project, not made or endorsed by Telegram.** The npm packages are not published yet.
+**This is an unofficial project, not made or endorsed by Telegram.** The web packages are on npm; the React Native package is not published yet.
 
 ## Contents
 
@@ -51,7 +51,7 @@ Text-to-speech is not part of it: TinyASR only turns speech into text. A separat
 | **React demo** (`examples/web-react`) | Builds with Vite. |
 | **Android** (`@mosinbalsing/tinyasr-react-native`): JNI bridge, Kotlin module, microphone, file decoding, Expo config plugin | **Written, not built or run yet.** |
 | **iOS** | **Not written yet.** The plan is in `packages/react-native/ios/TinyAsr.mm`. |
-| **npm** | Not published. |
+| **npm** | `@mosinbalsing/tinyasr`, `-core`, `-web` and `-react` are published at `0.1.0`. `-react-native` is coming later. |
 
 ## Quick start
 
@@ -76,7 +76,7 @@ bash scripts/download-models.sh                 # into examples/web-react/public
 VITE_MODEL_BASE_URL=/models/ pnpm dev
 ```
 
-### In your app (once it's on npm)
+### In your app
 
 ```bash
 npm install @mosinbalsing/tinyasr
@@ -147,7 +147,7 @@ Stops any recording, clears the text and starts again. It takes the same options
 
 ### `tinyasr.transcribe(file, options?)`
 
-Transcribes a recorded file: a `File` or `Blob` on web (any format the browser can play), a `file://` URI on React Native. It is more accurate than live mode. Watchers get the result with `done: true`.
+Transcribes a recorded file: a `File` or `Blob` on web (any format the browser can play), a `file://` URI on React Native (coming later). It is more accurate than live mode. Watchers get the result with `done: true`.
 
 | Option | Type | Default | What it does |
 |---|---|---|---|
@@ -202,12 +202,13 @@ The hook is built on the simple API and takes all the options of `start`. It ret
 
 ## React Native and Expo
 
-> Work in progress: the Android code is written but not built or tested yet, and iOS is not written yet.
+> **Coming later.** `@mosinbalsing/tinyasr-react-native` is not on npm yet, and `@mosinbalsing/tinyasr` is web-only for now. The Android code is written but not built or tested, and iOS is not written yet. This section describes how it is planned to work.
 
 React Native's JavaScript engine (Hermes) has no WebAssembly, so on phones the package calls TinyASR compiled natively, through a Turbo Module. It needs the New Architecture. It works in Expo development builds and EAS Build, but not in Expo Go, which can't load native code. To test on Android, plug a phone in by USB and run `npx expo run:android` from `examples/expo-app`, once the native library is built (see [Build from source](#build-from-source)).
 
 ```bash
-npm install @mosinbalsing/tinyasr @mosinbalsing/tinyasr-react-native
+# not available yet
+npm install @mosinbalsing/tinyasr-react-native
 ```
 
 With Expo, add the config plugin to `app.json`, then run `npx expo prebuild`. It adds the microphone permission on both platforms:
@@ -216,7 +217,7 @@ With Expo, add the config plugin to `app.json`, then run `npx expo prebuild`. It
 { "expo": { "plugins": [["@mosinbalsing/tinyasr-react-native", { "microphonePermission": "Used to turn your speech into text." }]] } }
 ```
 
-The code is the same as on web: `import tinyasr from '@mosinbalsing/tinyasr'` picks the native version on React Native. On Android, ask for the microphone first with `PermissionsAndroid.request(PermissionsAndroid.PERMISSIONS.RECORD_AUDIO)`. Models are saved in the app's files folder, not its cache folder, so the system doesn't delete them. Live auto-detect is not wired on native yet: with `'auto'`, live mode uses the first candidate, while `transcribe` detects.
+The code is the same as on web, imported from the native package: `import tinyasr from '@mosinbalsing/tinyasr-react-native'`. On Android, ask for the microphone first with `PermissionsAndroid.request(PermissionsAndroid.PERMISSIONS.RECORD_AUDIO)`. Models are saved in the app's files folder, not its cache folder, so the system doesn't delete them. Live auto-detect is not wired on native yet: with `'auto'`, live mode uses the first candidate, while `transcribe` detects.
 
 ## Languages and models
 
@@ -238,7 +239,7 @@ The list of model files is a snapshot of TinyASR's `models.json` in `packages/co
 
 ```
 Your app
-  │  import tinyasr from '@mosinbalsing/tinyasr'   (picks web or native automatically)
+  │  import tinyasr from '@mosinbalsing/tinyasr'   (web; React Native is coming later)
   │  or useSpeechToText from '@mosinbalsing/tinyasr/react'
   ▼
 @mosinbalsing/tinyasr-core   simple API (start, restart, stop, watch), option checks,
@@ -264,7 +265,7 @@ packages/core/            @mosinbalsing/tinyasr-core: simple API, types, model c
 packages/web/             @mosinbalsing/tinyasr-web: WebAssembly engine, worker, microphone, files
 packages/react/           @mosinbalsing/tinyasr-react: the useSpeechToText hook
 packages/react-native/    @mosinbalsing/tinyasr-react-native: Android (JNI + Kotlin), iOS (to do), Expo plugin
-packages/tinyasr/         @mosinbalsing/tinyasr: one import that picks web or native
+packages/tinyasr/         @mosinbalsing/tinyasr: one import for web apps (React Native later)
 examples/web-react/       React + Vite demo
 examples/expo-app/        Expo demo (not run yet)
 scripts/                  build WebAssembly, Android and iOS libraries; download models
@@ -310,7 +311,7 @@ TinyASR's C API changed in December 2026, so test again after moving the pinned 
 
 ## Publishing to npm
 
-Nothing is published yet. The `@mosinbalsing` scope is the owner's npm username, so it is already theirs. To publish:
+The web packages are published at `0.1.0`. npm never accepts the same version twice, so raise the version before publishing again:
 
 ```bash
 npm login                          # as mosinbalsing
@@ -326,10 +327,10 @@ Use `pnpm publish`, not `npm publish`: it turns the `workspace:*` versions into 
 ## Roadmap
 
 1. Try the web demo in Chrome, Firefox and Safari, and record Hindi and Hinglish test clips.
-2. Build and test Android on a real phone; wire live auto-detect on native.
+2. Build and test Android on a real phone; wire live auto-detect on native; then publish `@mosinbalsing/tinyasr-react-native`.
 3. iOS module (AVAudioEngine microphone, XCFramework).
 4. Multi-threaded WebAssembly build, faster on pages with COOP and COEP headers.
-5. Checksums for downloaded models, then publish `0.1.0` to npm.
+5. Checksums for downloaded models.
 6. Maybe later: a text-to-speech add-on with Piper.
 
 Feedback and pull requests are welcome.
