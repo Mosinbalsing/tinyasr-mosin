@@ -1,8 +1,9 @@
 {
   "name": "@mosinbalsing/tinyasr-react-native",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "description": "Offline speech-to-text for React Native and Expo (unofficial, built on Telegram's TinyASR). Work in progress: not built or tested yet.",
   "license": "Apache-2.0",
+  "publishConfig": { "access": "public" },
   "main": "./src/index.ts",
   "types": "./src/index.ts",
   "react-native": "./src/index.ts",
