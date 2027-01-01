@@ -72,9 +72,6 @@ importers:
       '@mosinbalsing/tinyasr-react':
         specifier: workspace:*
         version: link:../react
-      '@mosinbalsing/tinyasr-react-native':
-        specifier: workspace:*
-        version: link:../react-native
       '@mosinbalsing/tinyasr-web':
         specifier: workspace:*
         version: link:../web

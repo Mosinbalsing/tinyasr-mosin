@@ -2,7 +2,7 @@
 // Not run yet: it needs the Android library built first (scripts/build-android.sh). See the README.
 import { useState } from 'react';
 import { Button, PermissionsAndroid, Platform, SafeAreaView, Text, View } from 'react-native';
-import { createRecognizer } from '@mosinbalsing/tinyasr';
+import { createRecognizer } from '@mosinbalsing/tinyasr-react-native';
 import { useSpeechToText } from '@mosinbalsing/tinyasr/react';
 
 async function askMic() {
