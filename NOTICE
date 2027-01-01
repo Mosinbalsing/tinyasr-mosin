@@ -1,0 +1,18 @@
+tinyasr-mosin
+Copyright 2027 Mosin Balsing
+
+This is an unofficial project. It is not made or endorsed by Telegram.
+
+This product includes TinyASR (https://github.com/dkaraush/tinyasr), by Telegram, licensed under the Apache License 2.0.
+The WebAssembly files in packages/web/wasm/ and the native libraries built by scripts/build-android.sh and
+scripts/build-ios.sh are compiled, unmodified, from TinyASR commit caecfc07cc1ebc5cc13337642ae7641c56455a6d.
+packages/react-native/android/src/main/cpp/include/tinyasr.h and tinylid.h are copied from that commit.
+The TinyASR license is in packages/web/wasm/LICENSE-tinyasr.
+
+Model files are not included; apps download them from https://huggingface.co/TelegramMessenger/TinyASR
+(Apache License 2.0). They were trained primarily on YODAS v3 (ESPnet, CC BY 3.0,
+https://huggingface.co/datasets/espnet/yodas3). Voice activity detection uses Silero VAD
+(https://github.com/snakers4/silero-vad, MIT License, Copyright (c) 2020-present Silero Team).
+
+The AudioWorklet resampler in packages/web/src/mic.ts and the model loading in packages/web/src/engine.ts follow
+TinyASR's web demo (web/index.html) and integration guide (INTEGRATION.md).

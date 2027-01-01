@@ -1,0 +1,10 @@
+{
+  "expo": {
+    "name": "tinyasr example",
+    "slug": "tinyasr-example",
+    "newArchEnabled": true,
+    "android": { "package": "com.mosinbalsing.tinyasrexample" },
+    "ios": { "bundleIdentifier": "com.mosinbalsing.tinyasrexample" },
+    "plugins": [["@mosinbalsing/tinyasr-react-native", { "microphonePermission": "Used to turn your speech into text, on this device." }]]
+  }
+}

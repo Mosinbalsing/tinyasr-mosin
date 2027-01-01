@@ -1,0 +1,35 @@
+{
+  "name": "@mosinbalsing/tinyasr-react-native",
+  "version": "0.0.1",
+  "description": "Offline speech-to-text for React Native and Expo (unofficial, built on Telegram's TinyASR). Work in progress: not built or tested yet.",
+  "license": "Apache-2.0",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "react-native": "./src/index.ts",
+  "files": [
+    "src",
+    "android",
+    "ios",
+    "app.plugin.js",
+    "TinyAsr.podspec",
+    "!android/build",
+    "!ios/build"
+  ],
+  "dependencies": {
+    "@mosinbalsing/tinyasr-core": "workspace:*"
+  },
+  "peerDependencies": {
+    "react-native": ">=0.76"
+  },
+  "codegenConfig": {
+    "name": "TinyAsrSpec",
+    "type": "modules",
+    "jsSrcsDir": "src",
+    "android": {
+      "javaPackageName": "com.mosin.tinyasr"
+    }
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json"
+  }
+}

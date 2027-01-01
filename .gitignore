@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.vite/
+vendor/
+test/fixtures/models/
+*.log
+.DS_Store
+# React Native / Expo
+android/build/
+ios/build/
+ios/Pods/
+.expo/
+rust/target/
+examples/web-react/public/models/

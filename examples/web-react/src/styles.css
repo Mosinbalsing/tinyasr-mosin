@@ -1,0 +1,13 @@
+:root { font-family: system-ui, sans-serif; color-scheme: light dark; }
+main { max-width: 720px; margin: 3rem auto; padding: 0 1rem; }
+.row { display: flex; gap: 0.75rem; align-items: center; flex-wrap: wrap; margin: 1rem 0; }
+button.rec { font-size: 1.1rem; padding: 0.6rem 1.2rem; border-radius: 999px; border: 1px solid #888; cursor: pointer; }
+button.rec.on { background: #d33; color: white; border-color: #d33; }
+label.file { cursor: pointer; text-decoration: underline; }
+label.file input { display: none; }
+select { font-size: 1rem; padding: 0.3rem; }
+.status { opacity: 0.7; }
+.text { font-size: 1.25rem; line-height: 1.6; white-space: pre-wrap; min-height: 6rem; padding: 1rem; border-radius: 8px; border: 1px solid #8884; }
+.muted { opacity: 0.6; }
+.error { color: #d33; }
+footer { margin-top: 3rem; font-size: 0.9rem; }

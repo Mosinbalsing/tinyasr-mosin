@@ -1,0 +1,21 @@
+{
+  "name": "tinyasr-mosin",
+  "private": true,
+  "description": "Offline speech-to-text for web and React Native apps, built on Telegram's TinyASR (unofficial).",
+  "license": "Apache-2.0",
+  "type": "module",
+  "packageManager": "pnpm@9.15.0",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "pnpm --filter \"./packages/**\" -r run build",
+    "dev": "pnpm --filter web-react dev",
+    "test": "node test/node-transcribe.mjs && node test/worker-protocol.mjs",
+    "build:wasm": "bash scripts/build-wasm.sh",
+    "test:models": "bash scripts/download-models.sh test/fixtures/models"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.3"
+  }
+}
