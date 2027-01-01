@@ -1,8 +1,9 @@
 {
   "name": "@mosinbalsing/tinyasr-web",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "description": "Offline speech-to-text in the browser with WebAssembly (unofficial, built on Telegram's TinyASR).",
   "license": "Apache-2.0",
+  "publishConfig": { "access": "public" },
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
